@@ -1,0 +1,234 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ===== BODY - DARK NEON BACKGROUND ===== */
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top left, #0f0c29, #1a1a40, #000000);
+  overflow: hidden;
+}
+
+/* Neon grid glow effect */
+body::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(transparent 95%, rgba(0,255,255,0.1) 95%),
+              linear-gradient(90deg, transparent 95%, rgba(255,0,255,0.1) 95%);
+  background-size: 50px 50px;
+  animation: moveGrid 10s linear infinite;
+  z-index: 0;
+}
+
+@keyframes moveGrid {
+  from { transform: translateY(0); }
+  to { transform: translateY(50px); }
+}
+
+/* ===== MAIN WRAPPER ===== */
+.wrapper {
+  width: 100%;
+  max-width: 1000px;
+  height: 600px;
+  display: flex;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(20, 20, 40, 0.85);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 0 40px rgba(0, 255, 255, 0.3);
+  border: 1px solid rgba(0, 255, 255, 0.4);
+  z-index: 1;
+}
+
+/* ===== LEFT LOGIN SECTION ===== */
+.login-container {
+  width: 50%;
+  padding: 60px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: rgba(10, 10, 30, 0.9);
+}
+
+/* ===== RIGHT IMAGE SECTION ===== */
+.wrapper::after {
+  content: "";
+  width: 50%;
+  background: url("https://images.unsplash.com/photo-1518770660439-4636190af475")
+    no-repeat center center/cover;
+  filter: brightness(0.6) contrast(1.2);
+}
+
+/* ===== AVATAR ===== */
+.avatar {
+  width: 70px;
+  height: 70px;
+  background: rgba(0, 255, 255, 0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  box-shadow: 0 0 20px #00ffff;
+}
+
+.avatar i {
+  font-size: 28px;
+  color: #00ffff;
+}
+
+/* ===== HEADINGS ===== */
+h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #00ffff;
+  text-shadow: 0 0 10px #00ffff;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #bbb;
+  margin-bottom: 30px;
+}
+
+/* ===== INPUT FIELDS ===== */
+.input-wrapper {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.input-wrapper label {
+  font-size: 13px;
+  color: #ff00ff;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 12px 40px;
+  border-radius: 8px;
+  border: 1px solid #00ffff;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  outline: none;
+  transition: 0.3s;
+  font-size: 14px;
+}
+
+.input-wrapper input:focus {
+  border-color: #ff00ff;
+  box-shadow: 0 0 15px #ff00ff;
+}
+
+.input-wrapper .icon {
+  position: absolute;
+  top: 38px;
+  left: 12px;
+  font-size: 14px;
+  color: #00ffff;
+}
+
+/* ===== BUTTON ===== */
+button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(45deg, #ff00ff, #00ffff);
+  border: none;
+  border-radius: 8px;
+  color: #000;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 0 20px rgba(255, 0, 255, 0.6);
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 30px #00ffff;
+}
+
+/* ===== DIVIDER ===== */
+.divider {
+  margin: 25px 0;
+  text-align: center;
+  position: relative;
+  font-size: 13px;
+  color: #aaa;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  height: 1px;
+  width: 30%;
+  background: linear-gradient(to right, #ff00ff, #00ffff);
+  position: absolute;
+  top: 50%;
+}
+
+.divider::before {
+  left: 0;
+}
+
+.divider::after {
+  right: 0;
+}
+
+/* ===== SOCIAL LOGIN ===== */
+.social-login {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.social-login a {
+  width: 40px;
+  height: 40px;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 50%;
+  border: 1px solid #00ffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #00ffff;
+  transition: 0.3s;
+  box-shadow: 0 0 10px #00ffff;
+}
+
+.social-login a:hover {
+  background: #ff00ff;
+  color: #000;
+  border-color: #ff00ff;
+  box-shadow: 0 0 20px #ff00ff;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .wrapper {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .wrapper::after {
+    display: none;
+  }
+
+  .login-container {
+    width: 100%;
+  }
+}
